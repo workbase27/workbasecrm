@@ -154,3 +154,17 @@
     color: var(--color-foreground);
   }
 }
+
+/*
+ * WorkBase static site mount: the original HTML/CSS/JS is served verbatim from
+ * public/workbase and fills the viewport with no wrapper chrome.
+ */
+.workbase-frame {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--color-background);
+}

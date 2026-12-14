@@ -1,0 +1,91 @@
+{
+  "project": "WorkBase",
+  "source": "code-archive (Workbase_27.zip)",
+  "target": "Lovable / TanStack Start",
+  "capabilities": [
+    {
+      "capability": "application code (index.html, acesso.html, style.css, script.js)",
+      "source": "Workbase_27.zip",
+      "outcome": "copied verbatim into public/workbase, served unmodified",
+      "status": "migrated",
+      "next_action": "verify in preview"
+    },
+    {
+      "capability": "routes (/ dashboard shell, /acesso.html entry gate, hash routes #/dashboard, #/leads, #/empresas, #/funis, #/relatorios, #/configuracoes, #/perfil, #/conta)",
+      "source": "script.js hash router",
+      "outcome": "preserved as-is inside public/workbase",
+      "status": "migrated",
+      "next_action": "verify in preview"
+    },
+    {
+      "capability": "database schema",
+      "source": "none — spec reports schema_source absent",
+      "outcome": "not applicable, the app is intentionally database-free",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "application records",
+      "source": "none — records live in memory only, by the source's own design",
+      "outcome": "not applicable, nothing to export",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "auth identities / users",
+      "source": "client-side 4-digit gate in script.js (GATE_PASSWORD), no user accounts",
+      "outcome": "preserved unchanged; no user accounts exist to import",
+      "status": "migrated",
+      "next_action": "verify gate in preview"
+    },
+    {
+      "capability": "authorization",
+      "source": "same client-side gate",
+      "outcome": "preserved unchanged; noted as a browser-side barrier, not real auth",
+      "status": "migrated",
+      "next_action": "none"
+    },
+    {
+      "capability": "uploaded file bytes (assets/icons: favicon.png, favicon.ico, apple-touch-icon.png)",
+      "source": "Workbase_27.zip",
+      "outcome": "copied verbatim into public/workbase/assets",
+      "status": "migrated",
+      "next_action": "none"
+    },
+    {
+      "capability": "external providers (storage, email, AI, analytics, payments)",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "public endpoints, callbacks, webhooks, schedules",
+      "source": "none detected",
+      "outcome": "not applicable",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "secrets",
+      "source": "GATE_PASSWORD lives in script.js by the source's own design",
+      "outcome": "left unchanged; no user-owned secret to move",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "cutover",
+      "source": "no published source URL supplied",
+      "outcome": "nothing to cut over",
+      "status": "not_applicable",
+      "next_action": "none"
+    },
+    {
+      "capability": "verification",
+      "source": "preview",
+      "outcome": "browser run opened /, passed the 4-digit gate, reached the dashboard, and opened Leads and Funis with no console errors",
+      "status": "verified",
+      "next_action": "none"
+    }
+  ]
+}

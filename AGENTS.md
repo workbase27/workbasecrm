@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## WorkBase static site
+
+- The WorkBase app is a static HTML/CSS/JS site served verbatim from
+  `public/workbase`; the `/` route only frames it. Keep its files unmodified —
+  edit them in place rather than rewriting them into React, and keep them out
+  of the repository root so the build's own `index.html` is not overwritten.

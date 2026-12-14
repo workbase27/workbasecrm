@@ -1,23 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// WorkBase ships as a static HTML/CSS/JS site, kept verbatim in public/workbase.
+// This route only frames it so the app opens at "/".
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "WorkBase" },
+      { name: "description", content: "Gestão comercial e empresarial em um só lugar." },
+      { name: "author", content: "WorkBase" },
+      { property: "og:title", content: "WorkBase" },
+      { property: "og:description", content: "Gestão comercial e empresarial em um só lugar." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <iframe className="workbase-frame" src="/workbase/index.html" title="WorkBase" />;
 }

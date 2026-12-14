@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Código de entrada — WorkBase</title>
+    <meta
+      name="description"
+      content="Acompanhe leads, empresas e o desempenho do seu negócio na WorkBase."
+    />
+    <meta property="og:title" content="Código de entrada — WorkBase" />
+    <meta property="og:description" content="Gestão comercial e empresarial em um só lugar." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="256x256" />
+    <link rel="shortcut icon" href="assets/icons/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="entry-page">
+      <section class="entry-card">
+        <h1>Código de entrada</h1>
+        <p>Adicione a senha para acessar.</p>
+        <form id="entry-form">
+          <div class="code-inputs" id="code-inputs" role="group" aria-label="Código de entrada de 4 dígitos">
+            <input aria-label="Dígito 1" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" />
+            <input aria-label="Dígito 2" type="password" inputmode="numeric" autocomplete="off" maxlength="4" />
+            <input aria-label="Dígito 3" type="password" inputmode="numeric" autocomplete="off" maxlength="4" />
+            <input aria-label="Dígito 4" type="password" inputmode="numeric" autocomplete="off" maxlength="4" />
+          </div>
+          <p class="form-error" id="entry-error" role="alert" hidden></p>
+          <button class="primary-button entry-submit" id="entry-submit" disabled>Acessar</button>
+        </form>
+      </section>
+    </main>
+    <div id="toast-root" class="toast-root"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

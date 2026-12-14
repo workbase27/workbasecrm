@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WorkBase</title>
+    <meta name="description" content="Gestão comercial e empresarial em um só lugar." />
+    <meta name="author" content="WorkBase" />
+    <meta property="og:title" content="WorkBase" />
+    <meta property="og:description" content="Gestão comercial e empresarial em um só lugar." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/icons/favicon.png" type="image/png" sizes="256x256" />
+    <link rel="shortcut icon" href="assets/icons/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="workspace" id="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <a href="#/dashboard" aria-label="WorkBase">
+            <span class="workbase-logo">
+              <svg viewBox="0 0 28 30" width="26" height="28" aria-hidden="true">
+                <path d="M14 1 27 8 14 15 1 8Z" fill="currentColor" />
+                <path d="M1 10 12.5 16.5V29L1 22Z" fill="currentColor" />
+                <path d="M15.5 16.5 27 10V22L15.5 29Z" fill="currentColor" />
+              </svg>
+              <span>WorkBase</span>
+            </span>
+          </a>
+          <button class="icon-button collapse-control" id="collapse-btn" aria-label="Recolher menu"></button>
+          <button class="icon-button mobile-close" id="mobile-close-btn" aria-label="Fechar menu"></button>
+        </div>
+        <nav aria-label="Navegação principal" id="main-nav"></nav>
+        <div class="sidebar-bottom" id="sidebar-bottom"></div>
+      </aside>
+      <button class="mobile-backdrop" id="mobile-backdrop" aria-label="Fechar navegação" hidden></button>
+      <div class="workspace-body">
+        <header class="topbar">
+          <div class="breadcrumb">
+            <button class="icon-button mobile-menu" id="mobile-menu-btn" aria-label="Abrir menu"></button>
+            <a href="#/dashboard">Início</a>
+            <span id="breadcrumb-sep"></span>
+            <span id="breadcrumb-title">Dashboard</span>
+          </div>
+        </header>
+        <main class="main-content" id="main-content"></main>
+      </div>
+    </div>
+    <div id="editor-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
