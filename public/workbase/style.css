@@ -2052,3 +2052,6 @@ body.resizing-sidebar,body.resizing-sidebar *{cursor:col-resize!important;user-s
 .company-logo-upload-preview{min-height:58px;padding:10px;border:1px dashed var(--border);border-radius:8px}
 .field-hint{display:block;margin-top:7px;color:var(--muted-foreground);font-size:10px}
 @media(max-width:760px){.sidebar,.collapsed .sidebar{width:224px;min-width:224px}.workspace-body,.collapsed .workspace-body{margin-left:0;width:100%}.sidebar-resizer{display:none}}
+
+.funnel-lead{padding:19px 16px;margin-bottom:12px;animation:funnel-card-in .24s ease both}
+@keyframes funnel-card-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
