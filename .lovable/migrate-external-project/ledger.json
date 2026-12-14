@@ -83,7 +83,7 @@
     {
       "capability": "verification",
       "source": "preview",
-      "outcome": "browser run opened /, passed the 4-digit gate, reached the dashboard, and opened Leads and Funis with no console errors",
+      "outcome": "browser run opened /, passed the 4-digit gate, reached the dashboard, opened Leads and Funis, and ran a full create-then-delete lead flow with the count returning to 0; no console errors",
       "status": "verified",
       "next_action": "none"
     }
