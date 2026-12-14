@@ -184,20 +184,10 @@ function isValidEmail(v) {
 
 /* -------- validação (equivalente simplificado aos schemas zod) -------- */
 function validateCompany(v) {
-  var name = (v.name || "").trim();
-  if (!name || name.length > 160) return null;
-  var email = (v.email || "").trim();
-  if (!isValidEmail(email)) return null;
-  var status = v.status;
-  if (companyStatuses.indexOf(status) === -1) return null;
-  return {
-    name: name,
-    email: email,
-    contact: (v.contact || "").slice(0, 160),
-    phone: (v.phone || "").slice(0, 40),
-    address: (v.address || "").slice(0, 500),
-    status: status,
-  };
+  var name=(v.name||"").trim(),niche=(v.niche||"").trim(),logo=(v.logo||"").trim();
+  if(!name||name.length>160||!niche||niche.length>120||logo.length>700000)return null;
+  if(logo&&logo.indexOf("data:image/")!==0)return null;
+  return {name:name,niche:niche,logo:logo};
 }
 function validateLead(v) {
   var name = (v.name || "").trim();
@@ -453,15 +443,12 @@ var navigation = [
   { to: "dashboard", label: "Início", icon: "home" },
   { to: "leads", label: "Leads", icon: "users-round" },
   { to: "empresas", label: "Empresas", icon: "building-2" },
-  { to: "funis", label: "Filtro", icon: "filter", realLabel: "Funis" },
+  { to: "funis", label: "Funis", icon: "filter" },
   { to: "relatorios", label: "Relatórios", icon: "chart-no-axes-combined" },
-  { to: "configuracoes", label: "Configurações", icon: "settings-2" },
   { to: "conta", label: "Conta e cobrança", icon: "credit-card" },
 ];
-// corrige o rótulo de "funis" (evita confundir com o nome do ícone acima)
-navigation[3].label = "Funis";
 
-var uiState = { collapsed: false, mobileOpen: false, pendingSearch: null };
+var uiState = { collapsed: false, mobileOpen: false, pendingSearch: null, sidebarWidth: 224 };
 
 function currentPath() {
   var hash = location.hash || "#/dashboard";
@@ -502,19 +489,8 @@ function buildSidebar() {
     })
     .join("");
   sidebar.querySelector("#main-nav").innerHTML = navHtml;
-  var perfilActive = path === "perfil" ? " active" : "";
   sidebar.querySelector("#sidebar-bottom").innerHTML =
-    '<a href="#/perfil" class="nav-item' +
-    perfilActive +
-    '" title="Perfil">' +
-    icon("user-round", 20) +
-    "<span>Perfil</span></a>" +
-    '<a href="#/configuracoes" class="nav-item" title="Configurações">' +
-    icon("settings-2", 20) +
-    "<span>Configurações</span></a>" +
-    '<button class="nav-item" id="logout-btn" title="Sair">' +
-    icon("log-out", 20) +
-    "<span>Sair</span></button>";
+    '<button class="nav-item" id="logout-btn" title="Sair">' + icon("log-out",20) + "<span>Sair</span></button>";
   document.getElementById("logout-btn").addEventListener("click", function () {
     this.disabled = true;
     this.querySelector("span").textContent = "Saindo...";
@@ -524,12 +500,7 @@ function buildSidebar() {
 }
 function buildBreadcrumb() {
   var path = currentPath();
-  var title =
-    path === "perfil"
-      ? "Perfil"
-      : (navigation.find(function (n) {
-          return n.to === path;
-        }) || {}).label || "Dashboard";
+  var title=(navigation.find(function(n){return n.to===path;})||{}).label||"Dashboard";
   var shown = path === "dashboard" ? "Dashboard" : title;
   document.getElementById("breadcrumb-title").textContent = shown;
   document.title = title + " — WorkBase";
@@ -541,8 +512,9 @@ function applyShellState() {
   workspaceEl.classList.toggle("collapsed", uiState.collapsed);
   sidebarEl.classList.toggle("mobile-open", uiState.mobileOpen);
   backdrop.hidden = !uiState.mobileOpen;
-  var collapseBtn = document.getElementById("collapse-btn");
-  collapseBtn.innerHTML = icon(uiState.collapsed ? "chevron-right" : "chevron-left", 18);
+  var collapseBtn=document.getElementById("collapse-btn");
+  workspaceEl.style.setProperty("--sidebar-width",(uiState.collapsed?76:uiState.sidebarWidth)+"px");
+  collapseBtn.innerHTML=icon(uiState.collapsed?"chevron-right":"chevron-left",18);
   collapseBtn.setAttribute("aria-label", uiState.collapsed ? "Expandir menu" : "Recolher menu");
 }
 
@@ -559,9 +531,14 @@ function initShell() {
     uiState.mobileOpen = true;
     applyShellState();
   });
-  document.getElementById("mobile-backdrop").addEventListener("click", function () {
-    uiState.mobileOpen = false;
-    applyShellState();
+  document.getElementById("mobile-backdrop").addEventListener("click",function(){uiState.mobileOpen=false;applyShellState();});
+  var resizer=document.getElementById("sidebar-resizer");
+  if(resizer)resizer.addEventListener("pointerdown",function(e){
+    if(window.matchMedia("(max-width:760px)").matches||uiState.collapsed)return;
+    e.preventDefault();var sx=e.clientX,sw=uiState.sidebarWidth;resizer.classList.add("active");document.body.classList.add("resizing-sidebar");
+    function move(ev){uiState.sidebarWidth=Math.max(176,Math.min(360,sw+ev.clientX-sx));document.getElementById("workspace").style.setProperty("--sidebar-width",uiState.sidebarWidth+"px");}
+    function stop(){resizer.classList.remove("active");document.body.classList.remove("resizing-sidebar");document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",stop);document.removeEventListener("pointercancel",stop);}
+    document.addEventListener("pointermove",move);document.addEventListener("pointerup",stop);document.addEventListener("pointercancel",stop);
   });
   document.getElementById("collapse-btn").innerHTML = icon("chevron-left", 18);
   document.getElementById("mobile-close-btn").innerHTML = icon("x", 20);
@@ -615,14 +592,14 @@ function selectHtml(name, label, options, selected) {
     .join("");
   return '<label class="form-field"><span>' + label + '</span><select name="' + name + '">' + opts + "</select></label>";
 }
-function companySelectHtml(selected) {
-  var opts = [{ value: "", label: "Sem empresa vinculada" }].concat(
-    workspace.companies.map(function (c) {
-      return { value: c.id, label: c.name };
-    }),
-  );
-  return selectHtml("company_id", "Empresa", opts, selected || "");
+function companySelectHtml(selected){
+  var opts=[{value:"",label:"Sem empresa vinculada"}].concat(workspace.companies.map(function(c){return {value:c.id,label:c.name};}));
+  return '<label class="form-field company-select-field"><span>Empresa</span><select name="company_id">'+opts.map(function(o){return '<option value="'+escapeHtml(o.value)+'"'+(o.value===(selected||"")?' selected':'')+'>'+escapeHtml(o.label)+'</option>';}).join("")+'</select><span class="company-select-preview" id="company-select-preview"></span></label>';
 }
+function companyLogoHtml(c,size){if(!c)return "";size=size||28;return c.logo?'<img class="company-logo" src="'+escapeHtml(c.logo)+'" alt="" style="width:'+size+'px;height:'+size+'px">':'<span class="company-logo-fallback" style="width:'+size+'px;height:'+size+'px">'+icon("building-2",16)+'</span>';}
+function readLogo(file){return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result||""));};r.onerror=reject;r.readAsDataURL(file);});}
+function updateCompanySelectPreview(root){var sel=root.querySelector('[name="company_id"]'),out=root.querySelector("#company-select-preview");if(!sel||!out)return;function draw(){var c=workspace.companies.find(function(x){return x.id===sel.value;});out.innerHTML=c?companyLogoHtml(c,30)+'<span>'+escapeHtml(c.name)+'</span>':'<span class="muted-cell">Nenhuma empresa selecionada</span>';}sel.addEventListener("change",draw);draw();}
+
 function notesHtml(value) {
   var val = value == null ? "" : String(value);
   return (
@@ -637,15 +614,7 @@ function openEditor(kind, record) {
   var isEdit = !!record;
   var bodyHtml = "";
   if (kind === "companies") {
-    bodyHtml =
-      fieldHtml("name", "Nome da empresa", record && record.name, "text", true) +
-      fieldHtml("email", "E-mail", record && record.email, "email") +
-      fieldHtml("contact", "Responsável", record && record.contact) +
-      '<div class="form-two">' +
-      fieldHtml("phone", "Telefone", record && record.phone, "tel") +
-      selectHtml("status", "Status", companyStatuses, (record && record.status) || "Ativa") +
-      "</div>" +
-      fieldHtml("address", "Endereço", record && record.address);
+    bodyHtml=fieldHtml("name","Nome da empresa",record&&record.name,"text",true)+fieldHtml("niche","Nicho de atuação",record&&record.niche,"text",true)+'<label class="form-field"><span>Logo da empresa (PNG/WebP/SVG transparente)</span><input name="logo" type="file" accept="image/png,image/webp,image/svg+xml"><small class="field-hint">Imagem sem fundo, até 500 KB.</small></label><div class="company-logo-upload-preview" id="company-logo-upload-preview">'+(record&&record.logo?companyLogoHtml(record,52)+'<span>Logo atual</span>':'<span class="muted-cell">Nenhuma logo selecionada</span>')+'</div>';
   } else if (kind === "leads") {
     bodyHtml =
       fieldHtml("name", "Nome do lead", record && record.name, "text", true) +
@@ -687,17 +656,12 @@ function openEditor(kind, record) {
     }
   }
   document.addEventListener("keydown", onKeydown);
-  document.getElementById("editor-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var fd = new FormData(e.currentTarget);
-    var values = {};
-    fd.forEach(function (v, k) {
-      values[k] = v;
-    });
-    var submitBtn = document.getElementById("editor-submit");
-    var errorEl = document.getElementById("editor-error");
-    var id = record ? record.id : null;
-    var result = saveEntity(kind, values, id);
+  if(kind==="leads")updateCompanySelectPreview(root);
+  if(kind==="companies")root.querySelector('[name="logo"]').addEventListener("change",function(){var f=this.files&&this.files[0],out=root.querySelector("#company-logo-upload-preview");if(!f)return;if(f.size>500*1024||["image/png","image/webp","image/svg+xml"].indexOf(f.type)<0){this.value="";out.textContent="Use PNG, WebP ou SVG de até 500 KB.";return;}readLogo(f).then(function(src){out.innerHTML='<img class="company-logo" src="'+escapeHtml(src)+'" alt="Prévia" style="width:52px;height:52px"><span>Prévia da logo</span>';}).catch(function(){out.textContent="Não foi possível ler a imagem.";});});
+  document.getElementById("editor-form").addEventListener("submit",async function(e){
+    e.preventDefault();var fd=new FormData(e.currentTarget),values={};fd.forEach(function(v,k){values[k]=v;});var submitBtn=document.getElementById("editor-submit"),errorEl=document.getElementById("editor-error");
+    if(kind==="companies"){var file=fd.get("logo");if(file&&file.size){if(file.size>500*1024||["image/png","image/webp","image/svg+xml"].indexOf(file.type)<0){errorEl.hidden=false;errorEl.textContent="Use PNG, WebP ou SVG de até 500 KB.";return;}try{values.logo=await readLogo(file);}catch(_){errorEl.hidden=false;errorEl.textContent="Não foi possível carregar a logo.";return;}}else values.logo=record&&record.logo?record.logo:"";}
+    submitBtn.disabled=true;var id=record?record.id:null;var result=saveEntity(kind,values,id);
     if (!result.ok) {
       errorEl.hidden = false;
       errorEl.textContent = "Confira os campos e informe valores válidos.";
@@ -973,7 +937,7 @@ function renderRecordsPage(kind) {
     (isCompany ? "Empresas" : "Leads") +
     "</h1><p>" +
     (isCompany
-      ? "Conecte empresas, pessoas e novas oportunidades."
+      ? "Organize empresas e identifique visualmente cada carteira de leads."
       : "Acompanhe suas oportunidades, do primeiro contato à conversão.") +
     "</p></div>" +
     '<button class="primary-button" id="records-new">' +
@@ -993,10 +957,10 @@ function renderRecordsPage(kind) {
     '" value="' +
     escapeHtml(q) +
     '"></label>' +
-    '<select id="records-filter" aria-label="Filtrar status"><option value="">' +
-    (isCompany ? "Todos os status" : "Todas as etapas") +
+    '<select id="records-filter" aria-label="Filtrar nicho ou etapa"><option value="">' +
+    (isCompany ? "Todos os nichos" : "Todas as etapas") +
     "</option>" +
-    (isCompany ? companyStatuses : stages)
+    (isCompany ? Array.from(new Set(workspace.companies.map(function(c){return c.niche;}).filter(Boolean))) : stages)
       .map(function (s) {
         return '<option value="' + s + '">' + s + "</option>";
       })
@@ -1019,9 +983,8 @@ function renderRecordsPage(kind) {
     var qVal = searchInput.value;
     var filterVal = filterSelect.value;
     var records = (isCompany ? workspace.companies : workspace.leads).filter(function (r) {
-      var haystack = (r.name + " " + r.email).toLowerCase();
-      var statusVal = isCompany ? r.status : r.stage;
-      return haystack.indexOf(qVal.toLowerCase()) !== -1 && (!filterVal || statusVal === filterVal);
+      var haystack=(r.name+" "+(r.email||"")+" "+(r.niche||"")).toLowerCase(),filterValue=isCompany?r.niche:r.stage;
+      return haystack.indexOf(qVal.toLowerCase())!==-1&&(!filterVal||filterValue===filterVal);
     });
     document.getElementById("records-count").textContent = records.length;
     document.getElementById("records-bottom-count").textContent =
@@ -1034,58 +997,7 @@ function renderRecordsPage(kind) {
         "<h3>Nenhum resultado encontrado</h3><p>Adicione um cadastro ou ajuste sua busca.</p></div>";
       return;
     }
-    tableEl.innerHTML =
-      "<table><thead><tr><th>" +
-      (isCompany ? "Empresa" : "Lead") +
-      "</th><th>Contato</th><th>" +
-      (isCompany ? "Responsável" : "Empresa") +
-      "</th><th>" +
-      (isCompany ? "Status" : "Etapa") +
-      "</th><th>" +
-      (isCompany ? "Leads" : "Valor estimado") +
-      "</th><th>Ações</th></tr></thead><tbody>" +
-      records
-        .map(function (r) {
-          var contact = isCompany
-            ? r.contact || "—"
-            : (workspace.companies.find(function (c) {
-                return c.id === r.company_id;
-              }) || {}).name || "—";
-          var statusVal = isCompany ? r.status : r.stage;
-          var lastCol = isCompany
-            ? workspace.leads.filter(function (l) {
-                return l.company_id === r.id;
-              }).length
-            : formatMoney(r.value);
-          return (
-            '<tr><td><span class="company-name"><span class="company-initial">' +
-            icon(isCompany ? "building-2" : "users-round", 16) +
-            "</span>" +
-            escapeHtml(r.name) +
-            '</span></td><td class="muted-cell">' +
-            (escapeHtml(r.email) || "—") +
-            '</td><td class="muted-cell">' +
-            escapeHtml(contact) +
-            "</td><td>" +
-            statusHtml(statusVal) +
-            "</td><td>" +
-            lastCol +
-            '</td><td><div class="row-actions">' +
-            '<button class="icon-button" data-edit="' +
-            r.id +
-            '" aria-label="Editar ' +
-            escapeHtml(r.name) +
-            '">' +
-            icon("pencil", 16) +
-            "</button>" +
-            '<button class="text-action danger" data-delete="' +
-            r.id +
-            '">Excluir</button>' +
-            "</div></td></tr>"
-          );
-        })
-        .join("") +
-      "</tbody></table>";
+    tableEl.innerHTML="<table><thead><tr><th>"+(isCompany?"Empresa":"Lead")+"</th><th>"+(isCompany?"Nicho":"Contato")+"</th><th>"+(isCompany?"Leads":"Empresa")+"</th>"+(isCompany?"":"<th>Etapa</th><th>Valor estimado</th>")+"<th>Ações</th></tr></thead><tbody>"+records.map(function(r){var c=isCompany?null:workspace.companies.find(function(x){return x.id===r.company_id;}),count=isCompany?workspace.leads.filter(function(l){return l.company_id===r.id;}).length:0;return '<tr><td><span class="company-name">'+(isCompany?companyLogoHtml(r,30):'<span class="company-initial">'+icon("users-round",16)+'</span>')+escapeHtml(r.name)+'</span></td><td class="muted-cell">'+escapeHtml(isCompany?r.niche:(r.email||"—"))+'</td><td class="muted-cell">'+(isCompany?count:(c?companyLogoHtml(c,24)+'<span>'+escapeHtml(c.name)+'</span>':"—"))+'</td>'+(isCompany?"":"<td>"+statusHtml(r.stage)+"</td><td>"+formatMoney(r.value)+"</td>")+'<td><div class="row-actions"><button class="icon-button" data-edit="'+r.id+'" aria-label="Editar '+escapeHtml(r.name)+'">'+icon("pencil",16)+'</button><button class="text-action danger" data-delete="'+r.id+'">Excluir</button></div></td></tr>';}).join("")+"</tbody></table>";
     Array.prototype.forEach.call(tableEl.querySelectorAll("[data-edit]"), function (btn) {
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-edit");
@@ -1111,62 +1023,18 @@ function renderRecordsPage(kind) {
 /* ===================================================================
    Página: Funis (kanban por etapa)
    =================================================================== */
-function renderFunis() {
-  var main = document.getElementById("main-content");
-  main.innerHTML =
-    '<div class="page-heading"><div><h1>Funis</h1><p>Suas oportunidades em cada etapa comercial.</p></div>' +
-    '<button class="primary-button" id="funis-new">' +
-    icon("plus", 18) +
-    "Novo lead</button></div>" +
-    '<div class="funnel-grid" id="funnel-grid"></div>' +
-    '<p class="funnel-hint">Clique em um lead para editar sua etapa.</p>';
-  document.getElementById("funis-new").addEventListener("click", function () {
-    openEditor("leads", null);
-  });
-  var grid = document.getElementById("funnel-grid");
-  grid.innerHTML = stages
-    .map(function (stage) {
-      var leads = workspace.leads.filter(function (l) {
-        return l.stage === stage;
-      });
-      return (
-        '<section class="funnel-column"><h2 class="funnel-header">' +
-        stage +
-        "<span>" +
-        leads.length +
-        "</span></h2>" +
-        leads
-          .map(function (l) {
-            var companyName =
-              (workspace.companies.find(function (c) {
-                return c.id === l.company_id;
-              }) || {}).name || "Sem empresa vinculada";
-            return (
-              '<button class="funnel-lead" data-lead="' +
-              l.id +
-              '"><h3>' +
-              escapeHtml(l.name) +
-              "</h3><p>" +
-              escapeHtml(companyName) +
-              "</p><strong>" +
-              formatMoney(l.value) +
-              "</strong></button>"
-            );
-          })
-          .join("") +
-        "</section>"
-      );
-    })
-    .join("");
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-lead]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var id = btn.getAttribute("data-lead");
-      var record = workspace.leads.find(function (l) {
-        return l.id === id;
-      });
-      openEditor("leads", record);
-    });
-  });
+function renderFunis(){
+  var main=document.getElementById("main-content");
+  main.innerHTML='<div class="page-heading"><div><h1>Funis</h1><p>Arraste os leads entre as quatro etapas para atualizar o andamento.</p></div><button class="primary-button" id="funis-new">'+icon("plus",18)+'Novo lead</button></div><div class="funnel-grid" id="funnel-grid"></div><p class="funnel-hint">Clique para editar. Segure e arraste um card para outro bloco do funil.</p>';
+  document.getElementById("funis-new").addEventListener("click",function(){openEditor("leads",null);});var grid=document.getElementById("funnel-grid");
+  function draw(){grid.innerHTML=stages.map(function(stage){var leads=workspace.leads.filter(function(l){return l.stage===stage;});return '<section class="funnel-column" data-stage="'+escapeHtml(stage)+'"><h2 class="funnel-header">'+escapeHtml(stage)+'<span>'+leads.length+'</span></h2>'+leads.map(function(l){var c=workspace.companies.find(function(x){return x.id===l.company_id;});return '<button type="button" class="funnel-lead" data-lead="'+escapeHtml(l.id)+'"><h3>'+escapeHtml(l.name)+'</h3><p class="funnel-company">'+(c?companyLogoHtml(c,22)+'<span>'+escapeHtml(c.name)+'</span>':'<span>Sem empresa vinculada</span>')+'</p><strong>'+formatMoney(l.value)+'</strong></button>';}).join("")+'</section>';}).join("");bindCards();}
+  var drag=null;function clearTargets(){Array.prototype.forEach.call(grid.querySelectorAll(".drag-over"),function(x){x.classList.remove("drag-over");});}
+  function cleanup(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;clearTargets();document.body.classList.remove("dragging-lead");document.removeEventListener("pointermove",moveDrag);document.removeEventListener("pointerup",finishDrag);document.removeEventListener("pointercancel",cancelDrag);}
+  function moveDrag(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6)return;drag.moved=true;drag.ghost.style.left=(e.clientX-drag.offsetX)+"px";drag.ghost.style.top=(e.clientY-drag.offsetY)+"px";var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null;clearTargets();if(c)c.classList.add("drag-over");}
+  function finishDrag(e){if(!drag)return;var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null,id=drag.id,moved=drag.moved,next=c&&c.getAttribute("data-stage");cleanup();if(moved&&next&&stages.indexOf(next)!==-1){var l=workspace.leads.find(function(x){return x.id===id;});if(l&&l.stage!==next){l.stage=next;toast.success("Lead movido para "+next+".");}}draw();}
+  function cancelDrag(){if(drag){cleanup();draw();}}
+  function bindCards(){Array.prototype.forEach.call(grid.querySelectorAll("[data-lead]"),function(card){card.addEventListener("pointerdown",function(e){if(e.button!==0)return;var r=card.getBoundingClientRect(),g=card.cloneNode(true);g.classList.add("funnel-lead-ghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);card.classList.add("drag-source");drag={id:card.getAttribute("data-lead"),startX:e.clientX,startY:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,ghost:g,moved:false};document.body.classList.add("dragging-lead");document.addEventListener("pointermove",moveDrag);document.addEventListener("pointerup",finishDrag);document.addEventListener("pointercancel",cancelDrag);});card.addEventListener("click",function(e){if(drag&&drag.moved){e.preventDefault();return;}var l=workspace.leads.find(function(x){return x.id===card.getAttribute("data-lead");});if(l)openEditor("leads",l);});});}
+  draw();
 }
 
 /* ===================================================================
@@ -1212,55 +1080,6 @@ function renderRelatorios() {
 }
 
 /* ===================================================================
-   Página: Configurações / Perfil (mesmo componente, com rótulo distinto)
-   =================================================================== */
-function renderSettingsPage(profile) {
-  var main = document.getElementById("main-content");
-  var s = workspace.settings;
-  main.innerHTML =
-    '<div class="page-heading"><div><h1>' +
-    (profile ? "Perfil" : "Configurações") +
-    "</h1><p>Personalize seu espaço de trabalho.</p></div></div>" +
-    '<div class="settings-grid">' +
-    '<section class="surface settings-card"><h2>' +
-    (profile ? "Seus dados" : "Seu espaço de trabalho") +
-    "</h2><p>Alterações disponíveis durante esta sessão.</p>" +
-    '<form id="settings-form">' +
-    '<label class="form-field"><span>Nome</span><input name="name" required maxlength="160" value="' +
-    escapeHtml(s.name) +
-    '"></label>' +
-    '<label class="form-field"><span>E-mail</span><input name="email" type="email" value="' +
-    escapeHtml(s.email) +
-    '"></label>' +
-    '<label class="form-field"><span>Empresa</span><input name="company" value="' +
-    escapeHtml(s.company) +
-    '"></label>' +
-    '<label class="form-field"><span>Telefone</span><input name="phone" value="' +
-    escapeHtml(s.phone) +
-    '"></label>' +
-    '<button class="primary-button">Salvar alterações</button>' +
-    "</form></section>" +
-    '<section class="surface settings-card"><h2>Aparência e privacidade</h2>' +
-    "<p>A Workbase utiliza a identidade escura com destaque amarelo-limão.</p>" +
-    "<p>O código de entrada é validado no navegador e nunca aparece na interface.</p>" +
-    "<p>Sem banco de dados. Os cadastros e alterações são temporários e serão apagados ao recarregar ou sair.</p>" +
-    "</section></div>";
-  document.getElementById("settings-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var fd = new FormData(e.currentTarget);
-    var values = {};
-    fd.forEach(function (v, k) {
-      values[k] = v;
-    });
-    var parsed = validateSettings(values);
-    if (parsed) {
-      saveSettings(parsed);
-      toast.success("Alterações salvas nesta sessão.");
-    }
-  });
-}
-
-/* ===================================================================
    Página: Conta e cobrança
    =================================================================== */
 function renderConta() {
@@ -1294,12 +1113,6 @@ function render() {
       break;
     case "relatorios":
       renderRelatorios();
-      break;
-    case "configuracoes":
-      renderSettingsPage(false);
-      break;
-    case "perfil":
-      renderSettingsPage(true);
       break;
     case "conta":
       renderConta();
