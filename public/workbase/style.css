@@ -2023,3 +2023,32 @@ td:first-child {
   flex-shrink: 0;
   vertical-align: middle;
 }
+
+
+/* Refinamentos WorkbaseCRM */
+#workspace{--sidebar-width:224px}
+.sidebar{box-sizing:border-box;width:var(--sidebar-width);min-width:var(--sidebar-width);overflow-x:hidden}
+.sidebar #main-nav,.sidebar-bottom{width:100%;min-width:0}
+.sidebar .nav-item{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden}
+.sidebar .nav-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.workspace-body{margin-left:var(--sidebar-width);width:calc(100% - var(--sidebar-width));min-width:0}
+.collapsed .sidebar{width:76px;min-width:76px}
+.collapsed .workspace-body{margin-left:76px;width:calc(100% - 76px)}
+.sidebar-resizer{position:absolute;z-index:35;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;touch-action:none;background:transparent}
+.sidebar-resizer:hover,.sidebar-resizer.active{background:color-mix(in oklab,var(--primary) 55%,transparent)}
+body.resizing-sidebar,body.resizing-sidebar *{cursor:col-resize!important;user-select:none!important}
+.stat-card{min-height:112px;padding:22px 19px 19px}
+.chart-card{min-height:350px;padding:23px 21px 20px}
+.funnel-column{min-height:360px;padding:16px;transition:background .18s,border-color .18s,transform .18s}
+.funnel-column.drag-over{background:color-mix(in oklab,var(--primary) 9%,var(--sidebar));border-color:var(--primary);transform:translateY(-2px)}
+.funnel-lead{touch-action:pan-y;cursor:grab;transition:opacity .16s,transform .18s,box-shadow .18s}
+.funnel-lead:active{cursor:grabbing}
+.funnel-lead.drag-source{opacity:.25}
+.funnel-lead-ghost{position:fixed!important;z-index:120;pointer-events:none;margin:0!important;opacity:.97;transform:scale(1.035) rotate(1deg);box-shadow:0 18px 48px rgba(0,0,0,.4);transition:none!important}
+.funnel-company{display:flex;align-items:center;gap:8px}
+.company-logo{display:inline-block;flex:0 0 auto;object-fit:contain;object-position:center;border-radius:5px;vertical-align:middle}
+.company-logo-fallback{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;color:var(--primary);background:var(--secondary);border:1px solid var(--border);border-radius:5px}
+.company-select-preview,.company-logo-upload-preview{display:flex;align-items:center;gap:10px;min-height:34px;margin-top:8px;color:var(--muted-foreground);font-size:11px}
+.company-logo-upload-preview{min-height:58px;padding:10px;border:1px dashed var(--border);border-radius:8px}
+.field-hint{display:block;margin-top:7px;color:var(--muted-foreground);font-size:10px}
+@media(max-width:760px){.sidebar,.collapsed .sidebar{width:224px;min-width:224px}.workspace-body,.collapsed .workspace-body{margin-left:0;width:100%}.sidebar-resizer{display:none}}
