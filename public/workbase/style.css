@@ -2055,3 +2055,5 @@ body.resizing-sidebar,body.resizing-sidebar *{cursor:col-resize!important;user-s
 
 .funnel-lead{padding:19px 16px;margin-bottom:12px;animation:funnel-card-in .24s ease both}
 @keyframes funnel-card-in{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+body.resizing-sidebar .sidebar,body.resizing-sidebar .workspace-body{transition:none!important}
