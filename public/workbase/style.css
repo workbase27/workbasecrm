@@ -2060,3 +2060,5 @@ body.resizing-sidebar .sidebar,body.resizing-sidebar .workspace-body{transition:
 
 /* Lista de leads Elevastor: contatos, localização e ações */
 .leads-table{min-width:1120px}.leads-table th,.leads-table td{white-space:nowrap}.leads-table td:nth-child(3){white-space:normal;min-width:220px;max-width:300px}.lead-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);text-decoration:none;font-weight:500}.lead-link:hover{text-decoration:underline}.whatsapp-link{color:#35c98a}.lead-priority{display:inline-flex;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:600}.priority-high{background:color-mix(in oklab,#ef6262 17%,transparent);color:#ff8888}.priority-medium{background:color-mix(in oklab,#e6b84e 17%,transparent);color:#e6c36e}.priority-low{background:color-mix(in oklab,#8a96a8 17%,transparent);color:#b4bdca}
+
+.funnel-city{font-size:10px;color:var(--muted-foreground);margin:-2px 0 8px}
