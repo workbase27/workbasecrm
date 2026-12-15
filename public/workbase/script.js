@@ -140,6 +140,13 @@ function lockSite() {
    aberta.").
    =================================================================== */
 var stages = ["Novos", "Em contato", "Proposta", "Convertidos"];
+var ELEVATOR_LEADS_SEED = [{"name":"UP Line Elevadores","city":"São José do Rio Preto/SP","service":"Manutenção, assistência técnica e modernização","instagram":"https://www.instagram.com/uplineelevadores/","phone":"17 98226-0572","website":"https://www.elevadoresupline.com.br/","level":"Alto","evidence":"Site ativo, 55 anos, WhatsApp publicado e perfil vinculado à empresa.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Delta Rio Elevadores","city":"São José do Rio Preto/SP","service":"Fabricação, instalação e manutenção","instagram":"https://www.instagram.com/deltarioelevadores/","phone":"","website":"https://deltarioelevadores.com.br/","level":"Alto","evidence":"Bio confirma manutenção; site institucional ativo.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Pollo Elevadores","city":"São José do Rio Preto/SP","service":"Manutenção preventiva e testes em elevadores","instagram":"https://www.instagram.com/polloelevadores/","phone":"17 99705-5464","website":"","level":"Alto","evidence":"Publicação sobre teste de cargas e manutenção preventiva.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Alpes Elevadores","city":"Ribeirão Preto/SP","service":"Projetos, vendas e manutenção de elevadores e plataformas","instagram":"https://www.instagram.com/alpeselevadores/","phone":"","website":"","level":"Médio","evidence":"Bio informa manutenção e atuação em Ribeirão Preto e região.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Elerib Elevadores","city":"Ribeirão Preto/SP","service":"Manutenção de elevadores e escadas rolantes","instagram":"https://www.instagram.com/eleribelevadores/","phone":"","website":"http://www.eleribelevadores.com.br","level":"Médio","evidence":"Bio confirma 35 anos e manutenção; site divulgado no perfil.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Mundial Elevadores","city":"Campinas/SP","service":"Manutenção, modernização e plantão 24h","instagram":"https://www.instagram.com/mundial.elevadores/","phone":"19 99713-7191","website":"http://www.mundialelevadores.com/","level":"Alto","evidence":"LinkedIn informa WhatsApp, plantão e atuação na região de Campinas.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"NEXT Elevadores","city":"São Paulo/SP","service":"Manutenção multimarcas de elevadores e escadas rolantes","instagram":"https://www.instagram.com/nextelevadores/","phone":"","website":"https://nextelevadores.com","level":"Médio","evidence":"Bio confirma manutenção multimarcas.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Novitá Elevadores","city":"São Paulo/SP","service":"Manutenção preventiva, corretiva e modernização","instagram":"https://www.instagram.com/novitaelevadores/","phone":"","website":"","level":"Médio","evidence":"LinkedIn descreve operação regulamentada em manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Sete Servic Elevadores","city":"São José dos Campos/SP e Rio de Janeiro/RJ","service":"Manutenção, conservação e automação","instagram":"https://www.instagram.com/seteservicelevadores/","phone":"","website":"https://seteservic.com.br/","level":"Alto","evidence":"Perfil e site confirmam mais de 3.500 elevadores em manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Daxor Elevadores","city":"Belo Horizonte/MG","service":"Manutenção e modernização","instagram":"https://www.instagram.com/daxor.elevadores/","phone":"","website":"","level":"Médio","evidence":"Bio confirma manutenção e modernização.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Elevadores Milênio","city":"Belo Horizonte/MG","service":"Manutenção, modernização e assistência 24h","instagram":"https://www.instagram.com/elevadoresmilenio/","phone":"","website":"","level":"Médio","evidence":"Bio informa manutenção e assistência 24 horas.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Elevadores Villarta","city":"Belo Horizonte/MG","service":"Fabricação e manutenção","instagram":"https://www.instagram.com/villartaelevadores/","phone":"","website":"","level":"Médio","evidence":"Cadastro ativo e CNAE de manutenção de elevadores.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Autec Elevadores","city":"Salvador/BA","service":"Manutenção, assistência 24h e modernização","instagram":"https://www.instagram.com/autec.elevadores/","phone":"","website":"https://autecelevadores.com/","level":"Alto","evidence":"Site confirma manutenção em Salvador e região metropolitana.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Consultech Elevadores","city":"Salvador/BA","service":"Instalação, manutenção e reparação","instagram":"https://www.instagram.com/consultechelevadores/","phone":"","website":"","level":"Médio","evidence":"Cadastro ativo com CNAE de manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Elos Elevadores","city":"Salvador/BA","service":"Manutenção e transporte vertical","instagram":"https://www.instagram.com/eloselevadores/","phone":"","website":"","level":"Médio","evidence":"Cadastro ativo com CNAE de manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Direction Elevadores","city":"Salvador/BA","service":"Manutenção de elevadores","instagram":"https://www.instagram.com/directionelevadores/","phone":"","website":"","level":"Baixo","evidence":"Perfil público com 42 publicações.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Eletron Elevadores","city":"Curitiba/PR","service":"Manutenção preventiva e corretiva","instagram":"https://www.instagram.com/eletron_elevadores/","phone":"","website":"https://www.eletronelevadores.com.br/","level":"Alto","evidence":"Site e perfil confirmam manutenção em Curitiba.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"OAMV Elevadores","city":"Curitiba/PR","service":"Manutenção de elevadores","instagram":"https://www.instagram.com/oamvelevadores/","phone":"","website":"","level":"Médio","evidence":"Perfil localizado como empresa de Curitiba.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Conesul Elevadores","city":"Porto Alegre/RS","service":"Instalação, manutenção e reparação","instagram":"https://www.instagram.com/conesulelevadores/","phone":"","website":"","level":"Médio","evidence":"Cadastro ativo com CNAE de manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Engix Elevadores","city":"Rio Grande do Sul","service":"Elevadores e plataformas, da fábrica à manutenção","instagram":"https://www.instagram.com/engixelevadores/","phone":"","website":"","level":"Médio","evidence":"Bio informa 29 anos e atendimento no RS e SC.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"Alfatec Brasil Elevadores","city":"Rio de Janeiro/RJ","service":"Manutenção preventiva e corretiva","instagram":"https://www.instagram.com/alfatecbrasilelevadores/","phone":"21 96740-6210","website":"https://alfatecbrasilelevadores.com.br","level":"Alto","evidence":"Publicação recente sobre manutenção e telefone comercial.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."},{"name":"TBRio Elevadores","city":"Rio de Janeiro/RJ","service":"Conservação e manutenção de elevadores","instagram":"https://www.instagram.com/tbrioelevadores/","phone":"","website":"","level":"Médio","evidence":"Publicação institucional sobre conservação e manutenção.","email":"","company_id":null,"stage":"Novos","value":0,"notes":"Lead prospectado para Elevastor."}];
+var WORKSPACE_STORAGE_KEY = "workbase-crm-workspace-v1";
+function persistWorkspace(){try{localStorage.setItem(WORKSPACE_STORAGE_KEY,JSON.stringify(workspace));}catch(e){toast.error("Não foi possível salvar os dados neste navegador.");}}
+function loadWorkspace(){try{var raw=localStorage.getItem(WORKSPACE_STORAGE_KEY);if(raw){var saved=JSON.parse(raw);if(saved&&Array.isArray(saved.leads)&&Array.isArray(saved.companies)){workspace.companies=saved.companies;workspace.leads=saved.leads;workspace.settings=Object.assign(workspace.settings,saved.settings||{});return;}}}catch(e){} workspace.leads=ELEVATOR_LEADS_SEED.map(function(item){return Object.assign({},item,{id:uuid(),created_at:new Date().toISOString()});});persistWorkspace();}
+function phoneHref(phone){var digits=String(phone||"").replace(/[^0-9]/g,"");if(!digits)return "";if(digits.indexOf("55")!==0)digits="55"+digits;return "https://wa.me/"+digits;}
+function safeExternalUrl(url){var value=String(url||"").trim();if(!value)return "";if(!/^https?:\/\//i.test(value))value="https://"+value;try{var parsed=new URL(value);return parsed.protocol==="https:"||parsed.protocol==="http:"?parsed.href:"";}catch(e){return "";}}
+
 var companyStatuses = ["Ativa", "Em análise", "Inativa"];
 
 var workspace = {
@@ -205,6 +212,13 @@ function validateLead(v) {
     stage: v.stage,
     value: value,
     notes: (v.notes || "").slice(0, 10000),
+    city: (v.city || "").trim().slice(0, 160),
+    service: (v.service || "").trim().slice(0, 500),
+    phone: (v.phone || "").trim().slice(0, 40),
+    instagram: safeExternalUrl(v.instagram),
+    website: safeExternalUrl(v.website),
+    evidence: (v.evidence || "").trim().slice(0, 2000),
+    level: ["Alto","Médio","Baixo"].indexOf(v.level) !== -1 ? v.level : "Médio",
   };
 }
 function validateSettings(v) {
@@ -238,6 +252,7 @@ function saveEntity(kind, values, id) {
     return r.id !== record.id;
   });
   workspace[kind].push(record);
+  persistWorkspace();
   return { ok: true, record: record };
 }
 function deleteEntity(kind, id) {
@@ -249,6 +264,7 @@ function deleteEntity(kind, id) {
       return r.company_id === id ? Object.assign({}, r, { company_id: null }) : r;
     });
   }
+  persistWorkspace();
   return { ok: true };
 }
 function restoreEntity(kind, record) {
@@ -256,9 +272,11 @@ function restoreEntity(kind, record) {
     return r.id !== record.id;
   });
   workspace[kind].push(record);
+  persistWorkspace();
 }
 function saveSettings(settings) {
   workspace.settings = settings;
+  persistWorkspace();
 }
 
 /* ===================================================================
@@ -617,12 +635,20 @@ function openEditor(kind, record) {
     bodyHtml=fieldHtml("name","Nome da empresa",record&&record.name,"text",true)+fieldHtml("niche","Nicho de atuação",record&&record.niche,"text",true)+'<label class="form-field"><span>Logo da empresa (PNG/WebP/SVG transparente)</span><input name="logo" type="file" accept="image/png,image/webp,image/svg+xml"><small class="field-hint">Imagem sem fundo, até 500 KB.</small></label><div class="company-logo-upload-preview" id="company-logo-upload-preview">'+(record&&record.logo?companyLogoHtml(record,52)+'<span>Logo atual</span>':'<span class="muted-cell">Nenhuma logo selecionada</span>')+'</div>';
   } else if (kind === "leads") {
     bodyHtml =
-      fieldHtml("name", "Nome do lead", record && record.name, "text", true) +
-      fieldHtml("email", "E-mail", record && record.email, "email") +
+      fieldHtml("name", "Nome da empresa", record && record.name, "text", true) +
+      fieldHtml("city", "Cidade/UF", record && record.city, "text", true) +
+      fieldHtml("service", "Serviço confirmado", record && record.service, "text") +
+      fieldHtml("phone", "WhatsApp (DDD + número)", record && record.phone, "tel") +
+      fieldHtml("instagram", "Link do Instagram", record && record.instagram, "url") +
+      fieldHtml("website", "Site", record && record.website, "url") +
+      selectHtml("level", "Prioridade", ["Alto", "Médio", "Baixo"], (record && record.level) || "Médio") +
+      '<label class="form-field"><span>Evidência de atividade</span><textarea name="evidence" rows="3" maxlength="2000">' +
+      escapeHtml(record && record.evidence || "") +
+      "</textarea></label>" +
       companySelectHtml(record && record.company_id) +
       '<div class="form-two">' +
       selectHtml("stage", "Etapa", stages, (record && record.stage) || "Novos") +
-      fieldHtml("value", "Valor estimado (R$)", record ? record.value : "", "number", true) +
+      fieldHtml("value", "Valor estimado (R$)", record ? record.value : 0, "number", true) +
       "</div>" +
       notesHtml(record && record.notes);
   }
@@ -965,7 +991,7 @@ function renderRecordsPage(kind) {
     var qVal = searchInput.value;
     var filterVal = filterSelect.value;
     var records = (isCompany ? workspace.companies : workspace.leads).filter(function (r) {
-      var haystack=(r.name+" "+(r.email||"")+" "+(r.niche||"")).toLowerCase(),filterValue=isCompany?r.niche:r.stage;
+      var haystack=(r.name+" "+(r.email||"")+" "+(r.niche||"")+" "+(r.city||"")+" "+(r.service||"")).toLowerCase(),filterValue=isCompany?r.niche:r.stage;
       return haystack.indexOf(qVal.toLowerCase())!==-1&&(!filterVal||filterValue===filterVal);
     });
     document.getElementById("records-count").textContent = records.length;
@@ -979,7 +1005,18 @@ function renderRecordsPage(kind) {
         "<h3>Nenhum resultado encontrado</h3><p>Adicione um cadastro ou ajuste sua busca.</p></div>";
       return;
     }
-    tableEl.innerHTML="<table><thead><tr><th>"+(isCompany?"Empresa":"Lead")+"</th><th>"+(isCompany?"Nicho":"Contato")+"</th><th>"+(isCompany?"Leads":"Empresa")+"</th>"+(isCompany?"":"<th>Etapa</th><th>Valor estimado</th>")+"<th>Ações</th></tr></thead><tbody>"+records.map(function(r){var c=isCompany?null:workspace.companies.find(function(x){return x.id===r.company_id;}),count=isCompany?workspace.leads.filter(function(l){return l.company_id===r.id;}).length:0;return '<tr><td><span class="company-name">'+(isCompany?companyLogoHtml(r,30):'<span class="company-initial">'+icon("users-round",16)+'</span>')+escapeHtml(r.name)+'</span></td><td class="muted-cell">'+escapeHtml(isCompany?r.niche:(r.email||"—"))+'</td><td class="muted-cell">'+(isCompany?count:(c?companyLogoHtml(c,24)+'<span>'+escapeHtml(c.name)+'</span>':"—"))+'</td>'+(isCompany?"":"<td>"+statusHtml(r.stage)+"</td><td>"+formatMoney(r.value)+"</td>")+'<td><div class="row-actions"><button class="icon-button" data-edit="'+r.id+'" aria-label="Editar '+escapeHtml(r.name)+'">'+icon("pencil",16)+'</button><button class="text-action danger" data-delete="'+r.id+'">Excluir</button></div></td></tr>';}).join("")+"</tbody></table>";
+    if (isCompany) {
+      tableEl.innerHTML = "<table><thead><tr><th>Empresa</th><th>Nicho</th><th>Leads</th><th>Ações</th></tr></thead><tbody>" +
+        records.map(function(r){var count=workspace.leads.filter(function(l){return l.company_id===r.id;}).length;return '<tr><td><span class="company-name">'+companyLogoHtml(r,30)+escapeHtml(r.name)+'</span></td><td class="muted-cell">'+escapeHtml(r.niche)+'</td><td>'+count+'</td><td><div class="row-actions"><button class="icon-button" data-edit="'+r.id+'" aria-label="Editar '+escapeHtml(r.name)+'">'+icon("pencil",16)+'</button><button class="text-action danger" data-delete="'+r.id+'">Excluir</button></div></td></tr>';}).join("") +
+        "</tbody></table>";
+    } else {
+      tableEl.innerHTML = '<table class="leads-table"><thead><tr><th>Empresa</th><th>Cidade</th><th>Serviço</th><th>WhatsApp</th><th>Instagram</th><th>Site</th><th>Prioridade</th><th>Etapa</th><th>Ações</th></tr></thead><tbody>' +
+        records.map(function(r){
+          var wa=phoneHref(r.phone),ig=safeExternalUrl(r.instagram),site=safeExternalUrl(r.website);
+          return '<tr><td><strong>'+escapeHtml(r.name)+'</strong></td><td class="muted-cell">'+escapeHtml(r.city||"—")+'</td><td class="muted-cell">'+escapeHtml(r.service||"—")+'</td><td>'+(wa?'<a class="lead-link whatsapp-link" href="'+escapeHtml(wa)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(r.phone)+'</a>':'<span class="muted-cell">Não informado</span>')+'</td><td>'+(ig?'<a class="lead-link" href="'+escapeHtml(ig)+'" target="_blank" rel="noopener noreferrer">Instagram '+icon("arrow-up-right",12)+'</a>':'<span class="muted-cell">—</span>')+'</td><td>'+(site?'<a class="lead-link" href="'+escapeHtml(site)+'" target="_blank" rel="noopener noreferrer">Acessar '+icon("arrow-up-right",12)+'</a>':'<span class="muted-cell">—</span>')+'</td><td><span class="lead-priority priority-'+(r.level==="Alto"?"high":r.level==="Baixo"?"low":"medium")+'">'+escapeHtml(r.level||"Médio")+'</span></td><td>'+statusHtml(r.stage)+'</td><td><div class="row-actions"><button class="icon-button" data-edit="'+r.id+'" aria-label="Editar '+escapeHtml(r.name)+'">'+icon("pencil",16)+'</button><button class="text-action danger" data-delete="'+r.id+'">Excluir</button></div></td></tr>';
+        }).join("") +
+        "</tbody></table>";
+    }
     Array.prototype.forEach.call(tableEl.querySelectorAll("[data-edit]"), function (btn) {
       btn.addEventListener("click", function () {
         var id = btn.getAttribute("data-edit");
@@ -1013,7 +1050,7 @@ function renderFunis(){
   var drag=null,suppressClick=false;function clearTargets(){Array.prototype.forEach.call(grid.querySelectorAll(".drag-over"),function(x){x.classList.remove("drag-over");});}
   function cleanup(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;clearTargets();document.body.classList.remove("dragging-lead");document.removeEventListener("pointermove",moveDrag);document.removeEventListener("pointerup",finishDrag);document.removeEventListener("pointercancel",cancelDrag);}
   function moveDrag(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6)return;drag.moved=true;drag.ghost.style.left=(e.clientX-drag.offsetX)+"px";drag.ghost.style.top=(e.clientY-drag.offsetY)+"px";var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null;clearTargets();if(c)c.classList.add("drag-over");}
-  function finishDrag(e){if(!drag)return;var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null,id=drag.id,moved=drag.moved,next=c&&c.getAttribute("data-stage"),card=drag.card;if(!moved){cleanup();if(card)card.classList.remove("drag-source");return;}suppressClick=true;window.setTimeout(function(){suppressClick=false;},0);cleanup();if(next&&stages.indexOf(next)!==-1){var l=workspace.leads.find(function(x){return x.id===id;});if(l&&l.stage!==next){l.stage=next;toast.success("Lead movido para "+next+".");}}draw();}
+  function finishDrag(e){if(!drag)return;var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null,id=drag.id,moved=drag.moved,next=c&&c.getAttribute("data-stage"),card=drag.card;if(!moved){cleanup();if(card)card.classList.remove("drag-source");return;}suppressClick=true;window.setTimeout(function(){suppressClick=false;},0);cleanup();if(next&&stages.indexOf(next)!==-1){var l=workspace.leads.find(function(x){return x.id===id;});if(l&&l.stage!==next){l.stage=next;persistWorkspace();toast.success("Lead movido para "+next+".");}}draw();}
   function cancelDrag(){if(drag){cleanup();draw();}}
   function bindCards(){Array.prototype.forEach.call(grid.querySelectorAll("[data-lead]"),function(card){card.addEventListener("pointerdown",function(e){if(e.button!==0)return;var r=card.getBoundingClientRect(),g=card.cloneNode(true);g.classList.add("funnel-lead-ghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);card.classList.add("drag-source");drag={id:card.getAttribute("data-lead"),card:card,startX:e.clientX,startY:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,ghost:g,moved:false};document.body.classList.add("dragging-lead");document.addEventListener("pointermove",moveDrag);document.addEventListener("pointerup",finishDrag);document.addEventListener("pointercancel",cancelDrag);});card.addEventListener("click",function(e){if(suppressClick){suppressClick=false;e.preventDefault();return;}var l=workspace.leads.find(function(x){return x.id===card.getAttribute("data-lead");});if(l)openEditor("leads",l);});});}
   draw();
@@ -1106,6 +1143,7 @@ function render() {
 }
 
 function initWorkspace() {
+  loadWorkspace();
   if (!getAccess().unlocked) {
     location.href = "acesso.html";
     return;
