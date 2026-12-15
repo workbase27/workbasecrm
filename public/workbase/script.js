@@ -460,7 +460,6 @@ function animateDonut(container) {
 var navigation = [
   { to: "dashboard", label: "Início", icon: "home" },
   { to: "leads", label: "Leads", icon: "users-round" },
-  { to: "empresas", label: "Empresas", icon: "building-2" },
   { to: "funis", label: "Funis", icon: "filter" },
   { to: "relatorios", label: "Relatórios", icon: "chart-no-axes-combined" },
   { to: "conta", label: "Conta e cobrança", icon: "credit-card" },
@@ -786,7 +785,7 @@ function renderDashboard() {
   var stats = [
     { label: "Total de leads", value: total, sub: "Na sua base comercial" },
     { label: "Leads convertidos", value: converted, sub: "Novas oportunidades de negócio" },
-    { label: "Empresas cadastradas", value: workspace.companies.length, sub: "Conexões para crescer" },
+    { label: "Leads em andamento", value: workspace.leads.filter(function(l){return l.stage === "Em contato" || l.stage === "Proposta";}).length, sub: "Oportunidades em negociação" },
     { label: "Taxa de conversão", value: conversionRate(workspace.leads) + "%", sub: "Do primeiro contato à venda" },
   ];
   var firstName = (workspace.settings.name.split(" ")[0] || "bem-vindo");
@@ -794,7 +793,7 @@ function renderDashboard() {
   main.innerHTML =
     '<div class="page-heading"><div><h1>Olá, ' +
     escapeHtml(firstName) +
-    '.</h1><p>Acompanhe seus leads, empresas e o desempenho do seu negócio.</p></div>' +
+    '.</h1><p>Acompanhe seus leads e o desempenho da sua operação.</p></div>' +
     '<button class="primary-button" id="dash-new-lead">' +
     icon("plus", 19) +
     "Novo lead</button></div>" +
@@ -823,76 +822,27 @@ function renderDashboard() {
     "</button></div>" +
     '<div class="chart-content" id="dash-chart-2"></div></div>' +
     "</section>" +
-    '<section class="surface company-table"><div class="table-title"><div><h2>Empresas</h2></div>' +
-    '<a href="#/empresas" id="dash-see-all">Ver todas ' +
-    icon("arrow-right", 15) +
-    "</a></div>" +
-    '<div class="table-scroll" id="dash-company-table"></div></section>' +
-    '<p class="demo-note">Sem banco de dados: os cadastros ficam disponíveis apenas enquanto esta página estiver aberta.</p>';
+    '<p class="demo-note" hidden></p>';
 
   document.getElementById("dash-new-lead").addEventListener("click", function () {
     openEditor("leads", null);
   });
-  document.getElementById("dash-toggle-mode").addEventListener("click", function () {
-    dashboardChartMode = !dashboardChartMode;
-    renderDashboardChart2();
-  });
+  document.getElementById("dash-toggle-mode").hidden = true;
 
   renderDonutInto("dash-chart-1", parts, total, "Leads");
 
   function renderDashboardChart2() {
-    var top = workspace.companies
-      .map(function (c) {
-        return {
-          n: c.name,
-          v: workspace.leads.filter(function (l) {
-            return l.company_id === c.id && (dashboardChartMode ? l.stage === "Convertidos" : true);
-          }).length,
-        };
-      })
-      .sort(function (a, b) {
-        return b.v - a.v;
-      });
-    var salesParts = top.slice(0, 2).map(function (c, i) {
-      return { n: c.n, v: c.v, c: i === 0 ? "var(--chart-contact)" : "var(--primary)" };
-    });
-    if (top.length > 2) {
-      salesParts.push({
-        n: "Outras empresas",
-        v: top.slice(2).reduce(function (s, c) {
-          return s + c.v;
-        }, 0),
-        c: "var(--chart-other)",
-      });
-    }
-    var salesTotal = salesParts.reduce(function (s, p) {
-      return s + p.v;
-    }, 0);
-    document.getElementById("dash-chart-2-title").textContent =
-      "Empresas com mais " + (dashboardChartMode ? "vendas" : "leads");
-    renderDonutInto("dash-chart-2", salesParts, salesTotal, dashboardChartMode ? "Vendas" : "Leads", true);
+    var priorities = ["Alto", "Médio", "Baixo"];
+    var priorityParts = priorities.map(function(level, i) {
+      return { n: level, v: workspace.leads.filter(function(l){return (l.level || "Médio") === level;}).length,
+        c: ["var(--chart-contact)", "var(--primary)", "var(--chart-new)"][i] };
+    }).filter(function(part){return part.v > 0;});
+    document.getElementById("dash-chart-2-title").textContent = "Leads por prioridade";
+    renderDonutInto("dash-chart-2", priorityParts, priorityParts.reduce(function(sum,p){return sum+p.v;},0), "Leads");
   }
   renderDashboardChart2();
 
-  var companyTable = document.getElementById("dash-company-table");
-  var topCompanies = workspace.companies.slice(0, 5);
-  if (!topCompanies.length) {
-    companyTable.innerHTML = '<p class="empty-state">Nenhuma empresa cadastrada. Adicione sua primeira empresa.</p>';
-  } else {
-    companyTable.innerHTML =
-      "<table><thead><tr><th>Empresa</th><th>Nicho</th><th>Leads</th><th>Última atividade</th></tr></thead><tbody>" +
-      topCompanies.map(function(c){
-        var count=workspace.leads.filter(function(l){return l.company_id===c.id;}).length;
-        return '<tr><td><a class="company-name" href="#/empresas" data-company-link="'+escapeHtml(c.name)+'">'+companyLogoHtml(c,28)+escapeHtml(c.name)+'</a></td><td class="muted-cell">'+escapeHtml(c.niche)+'</td><td>'+count+'</td><td class="muted-cell">'+new Date(c.created_at).toLocaleDateString("pt-BR")+'</td></tr>';
-      }).join("") + "</tbody></table>";
-    Array.prototype.forEach.call(companyTable.querySelectorAll("[data-company-link]"), function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        uiState.pendingSearch = a.getAttribute("data-company-link");
-        navigateTo("empresas");
-      });
-    });
-  }
+
 }
 function renderDonutInto(elId, parts, total, label) {
   var el = document.getElementById(elId);
@@ -1052,7 +1002,7 @@ function renderFunis(){
   function moveDrag(e){if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<6)return;drag.moved=true;drag.ghost.style.left=(e.clientX-drag.offsetX)+"px";drag.ghost.style.top=(e.clientY-drag.offsetY)+"px";var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null;clearTargets();if(c)c.classList.add("drag-over");}
   function finishDrag(e){if(!drag)return;var u=document.elementFromPoint(e.clientX,e.clientY),c=u&&u.closest?u.closest(".funnel-column"):null,id=drag.id,moved=drag.moved,next=c&&c.getAttribute("data-stage"),card=drag.card;if(!moved){cleanup();if(card)card.classList.remove("drag-source");return;}suppressClick=true;window.setTimeout(function(){suppressClick=false;},0);cleanup();if(next&&stages.indexOf(next)!==-1){var l=workspace.leads.find(function(x){return x.id===id;});if(l&&l.stage!==next){l.stage=next;persistWorkspace();toast.success("Lead movido para "+next+".");}}draw();}
   function cancelDrag(){if(drag){cleanup();draw();}}
-  function bindCards(){Array.prototype.forEach.call(grid.querySelectorAll("[data-lead]"),function(card){card.addEventListener("pointerdown",function(e){if(e.button!==0)return;var r=card.getBoundingClientRect(),g=card.cloneNode(true);g.classList.add("funnel-lead-ghost");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);card.classList.add("drag-source");drag={id:card.getAttribute("data-lead"),card:card,startX:e.clientX,startY:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,ghost:g,moved:false};document.body.classList.add("dragging-lead");document.addEventListener("pointermove",moveDrag);document.addEventListener("pointerup",finishDrag);document.addEventListener("pointercancel",cancelDrag);});card.addEventListener("click",function(e){if(suppressClick){suppressClick=false;e.preventDefault();return;}var l=workspace.leads.find(function(x){return x.id===card.getAttribute("data-lead");});if(l)openEditor("leads",l);});});}
+  function bindCards(){Array.prototype.forEach.call(grid.querySelectorAll("[data-lead]"),function(card){card.addEventListener("pointerdown",function(e){if(e.button!==0)return;var r=card.getBoundingClientRect(),g=card.cloneNode(true);g.classList.add("funnel-lead-ghost", "funnel-drag-wiggle");g.style.width=r.width+"px";g.style.left=r.left+"px";g.style.top=r.top+"px";document.body.appendChild(g);card.classList.add("drag-source");drag={id:card.getAttribute("data-lead"),card:card,startX:e.clientX,startY:e.clientY,offsetX:e.clientX-r.left,offsetY:e.clientY-r.top,ghost:g,moved:false};document.body.classList.add("dragging-lead");document.addEventListener("pointermove",moveDrag);document.addEventListener("pointerup",finishDrag);document.addEventListener("pointercancel",cancelDrag);});card.addEventListener("click",function(e){if(suppressClick){suppressClick=false;e.preventDefault();return;}var l=workspace.leads.find(function(x){return x.id===card.getAttribute("data-lead");});if(l)openEditor("leads",l);});});}
   draw();
 }
 
@@ -1123,9 +1073,6 @@ function render() {
       break;
     case "leads":
       renderRecordsPage("leads");
-      break;
-    case "empresas":
-      renderRecordsPage("companies");
       break;
     case "funis":
       renderFunis();

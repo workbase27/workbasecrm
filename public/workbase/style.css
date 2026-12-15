@@ -2062,3 +2062,75 @@ body.resizing-sidebar .sidebar,body.resizing-sidebar .workspace-body{transition:
 .leads-table{min-width:1120px}.leads-table th,.leads-table td{white-space:nowrap}.leads-table td:nth-child(3){white-space:normal;min-width:220px;max-width:300px}.lead-link{display:inline-flex;align-items:center;gap:4px;color:var(--primary);text-decoration:none;font-weight:500}.lead-link:hover{text-decoration:underline}.whatsapp-link{color:#35c98a}.lead-priority{display:inline-flex;padding:4px 8px;border-radius:5px;font-size:10px;font-weight:600}.priority-high{background:color-mix(in oklab,#ef6262 17%,transparent);color:#ff8888}.priority-medium{background:color-mix(in oklab,#e6b84e 17%,transparent);color:#e6c36e}.priority-low{background:color-mix(in oklab,#8a96a8 17%,transparent);color:#b4bdca}
 
 .funnel-city{font-size:10px;color:var(--muted-foreground);margin:-2px 0 8px}
+
+/* WorkBase UI refinement */
+:root{
+  --background:var(--sidebar);
+  --sidebar:oklch(0.187 0.025 266);
+  --card:var(--sidebar);
+  --font-sans:"Google Sans","Google Sans Flex","Product Sans",Arial,sans-serif;
+}
+body{font-family:var(--font-sans)}
+/* Keep the sidebar footprint unchanged; align its surface with cards. */
+.sidebar{background:var(--card)}
+/* Enlarge the working canvas and content controls, not the navigation rail. */
+.main-content{max-width:1160px;width:calc(100% - 64px);padding-top:62px}
+.page-heading{margin-bottom:26px}
+.page-heading h1{font-size:36px}
+.page-heading p{font-size:15px}
+.stats-grid{gap:16px;margin-bottom:22px}
+.stat-card{min-height:132px;padding:25px 22px 22px}
+.stat-top{font-size:14px}
+.stat-card>strong{font-size:29px;margin-top:13px}
+.chart-grid{gap:18px;margin-bottom:24px}
+.chart-card{min-height:380px;padding:26px 24px 20px}
+.card-heading h2,.table-title h2,.records-toolbar h2{font-size:17px}
+.card-description{font-size:12px}
+.chart-content{padding:28px 0 24px}
+.donut{width:176px}
+.primary-button,.secondary-button{min-height:46px;padding:12px 20px;font-size:14px}
+.records-toolbar{padding:20px 22px}
+.records-toolbar input,.records-toolbar select,.form-field input,.form-field textarea,.form-field select{min-height:44px;font-size:14px}
+table th{font-size:12px;padding:15px 16px}
+table td{font-size:13px;padding:16px}
+.surface{border-radius:9px}
+.editor-dialog{max-width:560px;padding:30px}
+.form-field label,.form-field span{font-size:13px}
+.funnel-grid{gap:18px}
+.funnel-column{min-height:420px;padding:18px;background:var(--card)}
+.funnel-lead{padding:21px 18px;margin-bottom:14px}
+.funnel-lead h3{font-size:15px}
+.funnel-city,.funnel-company{font-size:12px}
+.nav-item{height:42px;font-size:14px}
+/* Screen changes are immediate. Only chart drawing, loading and drag retain motion. */
+.workspace-body,.main-content,.sidebar,.nav-item,.surface,.stat-card,.chart-card,
+.page-heading,.editor-dialog,.dialog-overlay,.funnel-column,.funnel-lead,
+button,a,input,select,textarea,.toast,.toast.leaving{
+  transition:none!important;
+  animation:none!important;
+}
+.dialog-overlay{animation:none!important}
+.toast{animation:none!important}
+.toast.leaving{opacity:0!important}
+.entry-card{animation:none!important}
+.sidebar-resizer:hover,.sidebar-resizer.active{
+  background:var(--sidebar)!important;
+  width:2px;
+  right:0;
+}
+.funnel-column{transition:none!important}
+.funnel-column.drag-over{transform:none}
+.funnel-lead{transition:none!important}
+.funnel-lead-ghost{animation:none!important}
+.funnel-drag-wiggle{animation:funnel-wiggle .34s ease-in-out infinite alternate!important}
+@keyframes funnel-wiggle{
+  0%{transform:scale(1.035) rotate(-2.1deg) translateY(-1px)}
+  50%{transform:scale(1.045) rotate(1.6deg) translateY(-2px)}
+  100%{transform:scale(1.035) rotate(-1.2deg) translateY(0)}
+}
+@media(max-width:760px){
+ .main-content{width:calc(100% - 36px);padding-top:34px}
+ .stats-grid{gap:12px}
+ .stat-card{min-height:112px;padding:18px}
+ .chart-card{min-height:320px;padding:20px}
+}
