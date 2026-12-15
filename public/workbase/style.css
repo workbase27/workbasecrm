@@ -2134,3 +2134,86 @@ button,a,input,select,textarea,.toast,.toast.leaving{
  .stat-card{min-height:112px;padding:18px}
  .chart-card{min-height:320px;padding:20px}
 }
+
+
+/* WorkBase — acabamento Founders Grotesk, superfícies e movimento */
+:root {
+  --background: oklch(0.155 0.025 266);
+  --entry-background: oklch(0.145 0.022 266);
+  --card: var(--sidebar);
+  --font-sans: "Founders Grotesk", "FoundersGrotesk", "Arial", sans-serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--font-sans);
+}
+body { background: var(--background); }
+.workspace { background: var(--background); }
+.workspace-body { background: var(--background); }
+
+/* Cards e painéis 10% menores; a sidebar mantém exatamente suas dimensões. */
+.stat-card, .chart-card, .surface, .funnel-column, .funnel-lead,
+.report-summary, .entry-card, .editor-dialog {
+  zoom: .9;
+}
+
+/* Sidebar: animação suave de largura e deslocamento, sem alterar seu tamanho final. */
+#workspace .sidebar {
+  transition: width 360ms cubic-bezier(.22,.75,.22,1),
+              min-width 360ms cubic-bezier(.22,.75,.22,1);
+  will-change: width;
+}
+#workspace .workspace-body {
+  transition: margin-left 360ms cubic-bezier(.22,.75,.22,1),
+              width 360ms cubic-bezier(.22,.75,.22,1);
+}
+#workspace .sidebar .nav-item span,
+#workspace .sidebar .workbase-logo > span {
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(.22,.75,.22,1);
+}
+#workspace.collapsed .sidebar .nav-item span,
+#workspace.collapsed .sidebar .workbase-logo > span {
+  opacity: 0;
+  transform: translateX(-5px);
+}
+#workspace .sidebar .collapse-control svg {
+  transition: transform 300ms cubic-bezier(.22,.75,.22,1);
+}
+
+/* Arraste com inclinação e escala proporcionais à velocidade do ponteiro. */
+.funnel-lead-ghost {
+  z-index: 120;
+  pointer-events: none;
+  opacity: .985;
+  transform-origin: 50% 50%;
+  will-change: left, top, transform;
+  transition: transform 95ms cubic-bezier(.2,.75,.25,1), box-shadow 150ms ease;
+  box-shadow: 0 16px 42px rgba(0,0,0,.34);
+}
+.funnel-lead-ghost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px color-mix(in oklab,var(--primary) 22%,transparent);
+  opacity: calc(.2 + var(--drag-speed, 0) * .55);
+}
+.funnel-column {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.funnel-column.drag-over {
+  background: color-mix(in oklab,var(--primary) 7%,var(--card));
+  border-color: color-mix(in oklab,var(--primary) 65%,var(--border));
+}
+body.resizing-sidebar #workspace .sidebar,
+body.resizing-sidebar #workspace .workspace-body {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #workspace .sidebar, #workspace .workspace-body,
+  #workspace .sidebar .nav-item span,
+  #workspace .sidebar .workbase-logo > span,
+  .funnel-lead-ghost, .funnel-column {
+    transition: none !important;
+  }
+}
